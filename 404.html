@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bible Story</title>
+<script>
+var p = location.pathname;
+if (p.indexOf("/en/") !== 0) p = "/en" + p;
+location.replace("https://bible-story.co.kr" + p + location.search + location.hash);
+</script>
+</head>
+<body>
+<p><a href="https://bible-story.co.kr/en/">Go to Bible Story</a></p>
+</body>
+</html>
