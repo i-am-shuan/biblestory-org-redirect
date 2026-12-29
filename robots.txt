@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bible-story.org/sitemap.xml
