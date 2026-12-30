@@ -14,8 +14,8 @@ if(p.indexOf("/ko/")!==0&&window.fetch)fetch("/ko"+p,{method:"HEAD"}).then(funct
 </head>
 <body><main id="main"><div class="wrap narrow">
 <header class="page-head" data-l="en" lang="en"><h1>We can’t find that page</h1><p>The address may have changed.</p><div class="acts"><a class="btn gold" href="/">Go to the home page</a></div></header>
-<header class="page-head" data-l="ko" lang="ko"><h1>찾는 쪽이 없어요</h1><p>주소가 바뀌었거나 잘못 적혔어요.</p><div class="acts"><a class="btn gold" href="/ko/">한국어 홈페이지로 가기</a></div></header>
+<header class="page-head" data-l="ko" lang="ko" hidden><h1>찾는 쪽이 없어요</h1><p>주소가 바뀌었거나 잘못 적혔어요.</p><div class="acts"><a class="btn gold" href="/ko/">한국어 홈페이지로 가기</a></div></header>
 </div></main>
-<script>(function(){var ko=location.pathname.indexOf("/ko/")===0||(navigator.language||"").slice(0,2)==="ko",x=document.querySelector('[data-l="'+(ko?"en":"ko")+'"]');document.documentElement.lang=ko?"ko":"en";if(x)x.hidden=true})();</script>
+<script>(function(){if(location.pathname.indexOf("/ko/")!==0)return;var a=document.querySelector('[data-l="en"]'),b=document.querySelector('[data-l="ko"]');document.documentElement.lang="ko";a.hidden=true;b.hidden=false})();</script>
 </body>
 </html>

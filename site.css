@@ -459,8 +459,8 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
 .lang { color: #fff; text-decoration: none; font: 400 16px/1 var(--head); padding: 14px 13px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px rgba(219, 228, 255, .45); order: 3; } .lang:hover { color: #ffd98a; }
 .draft { background: #ffe1d6; color: #7a2408; border-radius: 12px; padding: 10px 16px; margin-top: 22px; font-size: 17px; }
 
-/* 영어 성경: 영어가 먼저, 한글은 켰을 때만 그 옆이나 아래에 */
-html:not([lang=ko]) .seg button { padding: 0 16px; } html:not([lang=ko]) .v .en { font-size: 19.5px; cursor: auto; } html:not([lang=ko]) .v .ko { font-size: 18px; }
+/* 영어 성경: 영어만 싣는다(한글은 /ko/ 아래에만) */
+html:not([lang=ko]) .v .en { font-size: 19.5px; cursor: auto; }
 .v .gone { color: var(--soft); font-size: 16px !important; }
 html:not([lang=ko]) .books a { min-height: 54px; }
 
@@ -477,13 +477,14 @@ html:not([lang=ko]) .books a { min-height: 54px; }
 .pb-scenes .at { margin-top: 10px; font: 400 16px/1.4 var(--head); } .pb-scenes .at a { color: var(--gold-deep); }
 .pb-say cite { font: 400 19px/1.4 var(--head); color: var(--gold-deep); } .pb-say .bible { font: 400 clamp(22px, 3vw, 31px)/1.55 Georgia, "Noto Serif", "Times New Roman", serif; }
 .fl-tabs:not(:has(a:nth-child(4))) { grid-template-columns: repeat(3, 1fr); }
-.pair .ko { font-size: 20px; }
+/* 위젯 고르는 화면 그림: 찾기 칸의 흐린 안내 글과, 이름 자리의 빈 줄(앱 이름이 휴대폰에는 한글로 나와서 글자를 적지 않는다) */
+.wg-phone .srch i { font-style: normal; color: var(--soft); } .wg-phone .row i { flex: 0 0 76px; height: 9px; border-radius: 5px; background: #cdd5e6; }
 .starts + .bible-bar { margin-top: 18px; }
 /* 'Thessalonians'처럼 긴 책 이름이 좁은 표지에서 낱말 가운데가 끊기지 않게 */
 html:not([lang=ko]) .pb-cover b { font-size: 17px; overflow-wrap: normal; word-break: normal; }
 @media (max-width: 620px) {
   html:not([lang=ko]) .pb-cover b { font-size: 14px; letter-spacing: -.02em; }
   .brand { width: auto; } .lang { order: 0; padding: 14px 12px; } .lang + nav { width: calc(100% + 20px); }
-  html:not([lang=ko]) .v .ko { grid-column: 2; margin-top: 6px; } html:not([lang=ko]) .v .en { margin-top: 0; font-size: 19px; }
+  html:not([lang=ko]) .v .en { margin-top: 0; font-size: 19px; }
   .pics { grid-template-columns: 1fr 1fr; gap: 14px; } .verse p { font-size: 21px; }
 }

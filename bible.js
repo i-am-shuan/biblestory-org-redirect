@@ -28,8 +28,8 @@
     var rowsAt = $$('.verses .v').map(function (x) { return +x.id.slice(1); });
     var rowOf = function (v) { return rowsAt.filter(function (n) { return n <= v; }).pop(); };
     var SEG = { both: T.b || [], ko: (T.b || []).filter(function (x) { return x[1] === 'k'; }), en: (T.e || []).map(function (x) { return [rowOf(x[0]), 'e', x[1], x[2]]; }) };
-    var NAME = { both: "Listen in both", ko: "Listen in Korean", en: "Listen" };
-    var BY = { both: "Korean: AI voice. English: recorded by Bob Souer", ko: "Korean: AI voice", en: "Read by Bob Souer" };
+    var NAME = { en: "Listen" };
+    var BY = { en: "Read by Bob Souer" };
     var mode = function () { var v = reader.dataset.view; return v === 'en' || !mixed ? 'en' : v; };
     var spans = function () { return kind === 'ko' ? SEG.ko.map(function (x) { return [x[2] - .05, x[3] + .15]; }) : [[0, au && au.duration || 0]]; };
     var total = function () { return spans().reduce(function (n, x) { return n + x[1] - x[0]; }, 0); };
