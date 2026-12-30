@@ -1,6 +1,24 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  (function () {
+    var m = /^#bs-move=([^&]*)(?:&at=(.*))?$/.exec(location.hash); if (!m) return;
+    var at = m[2] ? '#' + m[2] : '';
+    try { history.replaceState(null, '', location.pathname + location.search + at); } catch (e) {  }
+    try {
+      if (!localStorage.getItem('bs-moved')) {
+        var d = JSON.parse(decodeURIComponent(m[1])), put = function (k, v) { if (localStorage.getItem(k) === null) localStorage.setItem(k, JSON.stringify(v)); };
+        ['bs-view', 'bs-view-en'].forEach(function (k) { if (typeof d[k] === 'string' && /^[a-z]{2,8}$/.test(d[k])) put(k, d[k]); });
+        if (typeof d['bs-slow'] === 'boolean') put('bs-slow', d['bs-slow']);
+        if (Array.isArray(d['bs-words'])) { 
+          var w = d['bs-words'].slice(0, 2000).map(function (s) { var x = /^([A-Za-z][A-Za-z' -]{0,47})@((?:[a-z0-9]{3}\/\d{1,3})?)$/.exec(s); return x && { w: x[1], at: x[2] }; }).filter(Boolean);
+          if (w.length) put('bs-words', w);
+        }
+        localStorage.setItem('bs-moved', '1');
+      }
+    } catch (e) {  }
+    if (at) { try { var t = document.getElementById(decodeURIComponent(at.slice(1))); if (t) t.scrollIntoView(); } catch (e) {  } }
+  })();
   var picks = $('#picks'), today = $('#today');
   if (picks && today) {
     var list = JSON.parse(picks.textContent), now = new Date();

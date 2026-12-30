@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found | Bible Story</title>
 <meta name="robots" content="noindex">
-<script>if (location.pathname.indexOf("/en/") === 0) location.replace(location.pathname.slice(3) + location.search + location.hash);</script>
+<script>(function(){var p=location.pathname,q=location.search+location.hash;
+if(p.indexOf("/en/")===0){location.replace(p.slice(3)+q);return}
+if(p==="/kr"||p.indexOf("/kr/")===0){location.replace("/ko"+p.slice(3)+q);return}
+if(p.indexOf("/ko/")!==0&&window.fetch)fetch("/ko"+p,{method:"HEAD"}).then(function(r){if(r.ok)location.replace("/ko"+p+q)}).catch(function(){})})();</script>
 <link rel="icon" href="/img/icon-48.png">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body><main id="main"><div class="wrap narrow"><header class="page-head"><h1>We can’t find that page</h1><p>The address may have changed.</p><div class="acts"><a class="btn gold" href="/">Go to the home page</a></div></header></div></main></body>
+<body><main id="main"><div class="wrap narrow">
+<header class="page-head" data-l="en" lang="en"><h1>We can’t find that page</h1><p>The address may have changed.</p><div class="acts"><a class="btn gold" href="/">Go to the home page</a></div></header>
+<header class="page-head" data-l="ko" lang="ko"><h1>찾는 쪽이 없어요</h1><p>주소가 바뀌었거나 잘못 적혔어요.</p><div class="acts"><a class="btn gold" href="/ko/">한국어 홈페이지로 가기</a></div></header>
+</div></main>
+<script>(function(){var ko=location.pathname.indexOf("/ko/")===0||(navigator.language||"").slice(0,2)==="ko",x=document.querySelector('[data-l="'+(ko?"en":"ko")+'"]');document.documentElement.lang=ko?"ko":"en";if(x)x.hidden=true})();</script>
+</body>
 </html>
